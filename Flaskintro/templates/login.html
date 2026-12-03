@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+</head>
+    <!--  ["#fffcf2","#ccc5b9","#403d39","#252422","#eb5e28"]  -->
+<body> 
+    <!-- Estilo para que aparezca centrado -->
+    <div class="flex flex-col justify-center items-center min-h-screen bg-[#252422]">
+        <!-- Inicio de carta -->
+        <div class="card shadow-sm bg-[#ccc5b9]">
+        <div class="card-body">
+            <!-- Estilo para el título (ya es un contenedor) -->
+            <h3 class="card-title text-[#252422] justify-start text-2xl font-bold">Inicio de sesión</h3>
+            <!-- <p>A card component has a figure, a body part, and inside body there are title and actions parts</p> -->
+            <!-- Dentro carta -->
+            <form action="/login" method="POST">
+                <!-- Configuración flexbox, columna, alineación, gap -->
+                <div class="flex flex-col items-center gap-2 text-center">
+                    <fieldset class="fieldset">
+                        <label class="label text-sm text-[#403d39] font-bold" >Correo</label>
+                        <input type="email" name="correo" class="input w-90 bg-[#fffcf2]" placeholder="ejemplo@gmail.com" required/>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                        <label class="label text-sm text-[#403d39] font-bold" >Contraseña:</label>
+                        <input type="password" name="password_hash" class="input w-90 bg-[#fffcf2]" placeholder="12345" required/>
+                    </fieldset>
+                </div>
+                <br>
+                <fieldset class="fieldset">
+                    <button class="btn border-none shadow-none bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" type="submit">Iniciar Sesión</button>
+                </fieldset>
+                <!-- Estilo para el texto (también ya es un contenedor) -->
+            </form>
+            <p class="text-center">¿No tienes cuenta? <a class="link text-[#403d39] hover:text-[#eb5e28] font-bold" href="{{ url_for('register')}}">Registrate</a>  </p>
+            {% with mensajes = get_flashed_messages() %}
+                {% if  mensajes %}
+                    {% for mensaje in mensajes%}
+                        <div role="alert" class="alert alert-error">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-end">{{mensaje}}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <!-- Fin Dentro carta -->
+        </div>
+        </div>
+        <!-- Fin de carta -->
+        <!-- card (componente) w-p6 (w-fijo) (h- adaptable al contenido) shadow-sm -->
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</html>

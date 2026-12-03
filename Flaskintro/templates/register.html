@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="flex flex-col justify-center items-center min-h-screen bg-[#252422]">
+        <!-- Inicio de carta -->
+        
+        <div class="card shadow-sm bg-[#ccc5b9]">
+        <div class="card-body">
+            <h2 class="card-title text-[#252422] justify-start text-2xl font-bold">Registrarse</h2>
+            <form action="/register" method="POST">
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Nombre: </label>
+                    <input type="text" name="nombre" class="input w-90 bg-[#fffcf2]" placeholder="emilio" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Apellido Paterno: </label>
+                    <input type="text" name="apellido_p" class="input w-90 bg-[#fffcf2]" placeholder="rivera" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Apellido Materno: </label>
+                    <input type="text" name="apellido_m" class="input w-90 bg-[#fffcf2]" placeholder="garcia" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Correo: </label>
+                    <input type="email" name="correo" class="input w-90 bg-[#fffcf2]" placeholder="ejemplo@gmail.com" minlength="5" required/>
+                    <p class="validator-hint text-sm font-bold">Dirección de correo válida</p>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Contraseña: </label>
+                    <input type="text" name="password" class="input validator w-90 bg-[#fffcf2]" placeholder="12345" minlength="5" required/>
+                    <p class="validator-hint text-sm font-bold">Debe tener al menos 5 caracteres</p>
+                </fieldset>
+                <fieldset class="fieldset"> <!-- Quitar el hidden para agregar un admin -->
+                    <label class="label text-sm text-[#403d39] font-bold" for="id_rol" hidden>Rol: </label>
+                    <select class="select" name="id_rol" id="id_rol" hidden>
+                        <option value="1" >Administrador</option>
+                        <option value="2" selected>Usuario</option>
+                    </select>
+                </fieldset>
+                <br>
+                <fieldset class="fieldset">
+                    <button class="btn border-none shadow-none bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" type="submit">Registrarse</button>
+                </fieldset>
+            </form>
+            {% with mensaje= get_flashed_messages()  %}
+                <!-- solo se muestra cuando hay un mensaje flashed -->
+                {%  if mensaje %} 
+                    {%  for msj in mensaje %}
+                        <p>{{ msj }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <div class="card-actions justify-end">
+                <p class="text-center">Regresar al <a class="link text-[#403d39] hover:text-[#eb5e28] font-bold" href="{{ url_for('home') }}">Login</a>  </p>
+            </div>
+        </div>
+        </div>
+        <!-- Fin de carta -->
+    </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</html>
