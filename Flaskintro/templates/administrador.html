@@ -1,0 +1,149 @@
+<!-- Heredamos la plantilla -->
+{% extends 'navbar_footer.html' %}
+    
+{% block title %}
+Panel de administrador
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="p-10 bg-[#fffcf2]">
+        <h1 class="text-3x1 font-bold">Bienvenido, administrador!</h1>
+        <p class="mt-4"></p>
+        {% with mensajes = get_flashed_messages() %}
+            {% if  mensajes %}
+                {% for mensaje in mensajes%}
+                    {% if mensaje=="El usuario fue agregado correctamente" %}
+                        <div role="alert" class="alert alert-success">
+                                {{mensaje}}
+                        </div>
+                    {% else %}
+                        <div role="alert" class="alert alert-error">
+                                {{ mensaje }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <fieldset class="fieldset">
+            <div class="flex justify-end">
+    <!--  ["#fffcf2","#ccc5b9","#403d39","#252422","#eb5e28"]  -->
+                <button class="btn border-none bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" onclick="my_modal_1.showModal()">Registrar nuevo usuario manualmente</button>
+            </div>
+        </fieldset>
+        <dialog id="my_modal_1" class="modal">
+        <div class="modal-box bg-[#ccc5b9]">
+            <h3 class="card-title text-[#252422] justify-start text-2xl font-bold">Registrar Usuario</h3>
+            <p class="py-4">Ingrese los datos del usuario</p>
+            <form  action="/register" method="POST">
+                <div class="grid grid-cols-2 gap-4 items-center text-center">
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Nombre: </label>
+                    <input type="text" name="nombre" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="emilio" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Apellido Paterno: </label>
+                    <input type="text" name="apellido_p" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="rivera" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Apellido Materno: </label>
+                    <input type="text" name="apellido_m" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="garcia" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Correo: </label>
+                    <input type="text" name="correo" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="ejemplo@gmail.com" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Contraseña: </label>
+                    <input type="text" name="password" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="12345" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" for="id_rol">Rol: </label>
+                    <select class="select border-none bg-[#403d39] shadow-none text-[#fffcf2] focus:outline-[#eb5e28] focus-within:outline-[#eb5e28]" name="id_rol" id="id_rol">
+                        <option  value="1">Administrador</option>
+                        <option  value="2">Usuario</option>
+                    </select>
+                </fieldset>
+                <br>
+                <div class="modal-action items-center gap-2 text-center">
+                <fieldset class="fieldset">
+                    <button class="btn bg-[#403d39] border-none text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" type="submit">Registrar Usuario</button>
+                </fieldset>
+                </div>
+                </div>
+            </form>
+        </div>
+        </dialog>
+        
+
+        
+        <!-- Tabla de usuarios -->
+        <div class="flex w-full flex-col lg:flex-row">
+            <h2 class="text-xl font-bold mb-4 grid h-8 grow place-items-center">Usuarios Registrados</h2>
+        </div>
+        <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+            <table class="table">
+                <thead class="text-center">
+                    <tr>
+                        <td>ID</td>
+                        <td>Nombre</td>
+                        <td>Apellido Paterno</td>
+                        <td>Apellido Materno</td>
+                        <td>Correo</td>
+                        <td>Rol</td>
+                        <td>Acciones</td>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    {% for usuario in listUsers %}
+                    <tr>
+                        <td>{{ usuario[0] }}</td>
+                        <td>{{ usuario[1] }}</td>
+                        <td>{{ usuario[2] }}</td>
+                        <td>{{ usuario[3] }}</td>
+                        <td>{{ usuario[4] }}</td>
+                        <td>{{ usuario[5] }}</td>
+                        <td>
+                            <button class="btn border-none bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]"><a href="{{ url_for('eliminar', id=usuario[0]) }}">Eliminar</a></button>
+                            <button class="btn border-none bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" commandfor="my_modal_2{{usuario[0]}}" command="show-modal">Cambiar contraseña</button>
+                            <dialog id="my_modal_2{{usuario[0]}}" class="modal">
+                            <div class="modal-box">
+                                <h3 class="text-lg text-start font-bold">Editar Contraseña de <s>{{usuario[1]}}</s></h3>
+                                <p class="text-start py-4">Ingrese la nueva contraseña</p>
+                                <div class="modal-action items-center gap-2 text-center">
+                                <form  action="{{url_for('changePassword', id=usuario[0])}}" method="POST">
+                                    <div class="grid grid-cols-2 gap-4 items-center text-center">
+                                    <fieldset class="fieldset">
+                                        <label class="label" >Contraseña: </label>
+                                        <input type="text" name="password" class="input w-50" placeholder="12345" required/>
+                                    </fieldset>
+                                    <fieldset class="fieldset">
+                                        <label class="label" >Confirmar Contraseña: </label>
+                                        <input type="text" name="password_confirm" class="input w-50" placeholder="12345" required/>
+                                    </fieldset>
+                                    <br>
+                                    <fieldset class="fieldset">
+                                        <button class="btn bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" type="submit">Actualizar Contraseña</button>
+                                    </fieldset>
+                                    </div>
+                                </form>
+                                </div>
+                            </div>
+                            </dialog>
+                        </td>
+                    </tr>
+                    {%  else %}
+                    <tr>
+                        <td>No hay Usuarios Registrados</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock %}
+
+<!-- {{ url_for('logout') }} -->
+

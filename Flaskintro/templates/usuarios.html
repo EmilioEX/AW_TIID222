@@ -1,0 +1,55 @@
+<!-- Heredamos la plantilla -->
+{% extends 'navbar_footer.html' %}
+    
+{% block title %}
+Panel de usuario
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="p-10 bg-[#fffcf2]">
+        <h1 class="text-3x1 font-bold">Bienvenido, usuario {{ usuario[1] }}!</h1>
+        <p class="mt-4">Este es el contenido del usuario</p>
+        <fieldset class="fieldset">
+            <div class="flex justify-end">
+    <!--  ["#fffcf2","#ccc5b9","#403d39","#252422","#eb5e28"]  -->
+                <button class="btn border-none bg-[#403d39] text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" onclick="my_modal_1.showModal()">Cambiar mi información</button>
+            </div>
+            
+                {% include 'usuarioHome.html' %}
+            
+        </fieldset>
+    </div>
+    <dialog id="my_modal_1" class="modal">
+        <div class="modal-box bg-[#ccc5b9]">
+            <h3 class="card-title text-[#252422] justify-start text-2xl font-bold">Registrar Usuario</h3>
+            <p class="py-4">Mi información</p>
+            <form  action="{{url_for('actualizar', id=usuario[0] )}}" method="POST">
+                <div class="grid grid-cols-2 gap-4 items-center text-center">
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Nombre: </label>
+                    <input type="text" name="nombre" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="emilio" value="{{ usuario[1] }}" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Apellido Paterno: </label>
+                    <input type="text" name="apellido_p" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="rivera" value="{{ usuario[2] }}" required/>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <label class="label text-sm text-[#403d39] font-bold" >Apellido Materno: </label>
+                    <input type="text" name="apellido_m" class="input bg-[#fffcf2] focus:outline-[#eb5e28]" placeholder="garcia" value="{{ usuario[3] }}" required/>
+                </fieldset>
+                <div class="modal-action items-center gap-2 text-center">
+                    <fieldset class="fieldset">
+                        <button class="btn bg-[#403d39] border-none text-[#fffcf2] hover:bg-[#eb5e28] hover:text-[#fffcf2]" type="submit">Actualizar datos</button>
+                    </fieldset>
+                </div>
+                </div>
+            </form>
+        </div>
+    </dialog>
+    
+
+{% endblock %}
+
+<!-- {{ url_for('logout') }} -->
